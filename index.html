@@ -29,8 +29,7 @@
             border-radius: 12px;
         }
 
-        .friend img,
-        .photo-placeholder {
+        .friend img, .photo-placeholder {
             width: 190px;
             height: 190px;
             object-fit: cover;
@@ -61,6 +60,11 @@
             width: 100%;
             margin-top: 12px;
         }
+
+        .audio-error {
+            color: #b34b4b;
+            font-size: 13px;
+        }
     </style>
 </head>
 
@@ -72,55 +76,51 @@
         <h2>Bakhtawar</h2>
         <p class="description">THE MR JONES</p>
 
-        <img src="pictures/bakhtawar.jpg"
-             alt="Bakhtawar"
+        <img src="./pictures/bakhtawar.jpg" alt="Bakhtawar"
              onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+        <div class="photo-placeholder" hidden>Add bakhtawar.jpg</div>
 
-        <div class="photo-placeholder" hidden>
-            Add bakhtawar.jpg
-        </div>
-
-        <audio controls>
-            <source src="audio/song1.mp3" type="audio/mpeg">
-            Your browser does not support audio.
+        <audio controls preload="metadata">
+            <source src="./audio/song1.mp3" type="audio/mpeg">
         </audio>
+        <p class="audio-error" hidden>Unable to load song1.mp3. Check the audio folder.</p>
     </div>
 
     <div class="friend">
         <h2>Abdullah</h2>
         <p class="description">A PLAYER???</p>
 
-        <img src="pictures/abdullah.jpg"
-             alt="Abdullah"
+        <img src="./pictures/abdullah.jpg" alt="Abdullah"
              onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+        <div class="photo-placeholder" hidden>Add abdullah.jpg</div>
 
-        <div class="photo-placeholder" hidden>
-            Add abdullah.jpg
-        </div>
-
-        <audio controls>
-            <source src="audio/song2.mp3" type="audio/mpeg">
-            Your browser does not support audio.
+        <audio controls preload="metadata">
+            <source src="./audio/song2.mp3" type="audio/mpeg">
         </audio>
+        <p class="audio-error" hidden>Unable to load song2.mp3. Check the audio folder.</p>
     </div>
 
     <div class="friend">
         <h2>Laraib</h2>
         <p class="description">VALERIE STAR</p>
 
-        <img src="pictures/laraib.jpg"
-             alt="Laraib"
+        <img src="./pictures/laraib.jpg" alt="Laraib"
              onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+        <div class="photo-placeholder" hidden>Add laraib.jpg</div>
 
-        <div class="photo-placeholder" hidden>
-            Add laraib.jpg
-        </div>
-
-        <audio controls>
-            <source src="audio/song3.mp3" type="audio/mpeg">
-            Your browser does not support audio.
+        <audio controls preload="metadata">
+            <source src="./audio/song3.mp3" type="audio/mpeg">
         </audio>
+        <p class="audio-error" hidden>Unable to load song3.mp3. Check the audio folder.</p>
     </div>
+
+    <script>
+        document.querySelectorAll("audio").forEach(audio => {
+            audio.addEventListener("error", () => {
+                audio.nextElementSibling.hidden = false;
+            });
+        });
+    </script>
 
 </body>
 </html>
